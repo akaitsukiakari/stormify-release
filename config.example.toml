@@ -1,0 +1,76 @@
+# Stormify sample configuration. Copy it to config.toml and edit:  cp config.example.toml config.toml
+# Every setting is optional. Rules, ntfy topic and time display are per user and live in the database.
+
+[general]
+db_path = "stormify.db"
+
+# NWS asks every client for contact info, so they can reach you if something misbehaves.
+# OpenStreetMap asks for the same on the map tiles used in notification pictures.
+user_agent = "(stormify, you@example.com)"
+
+# Seconds between polls of api.weather.gov. 60 is polite and plenty fast.
+poll_interval = 60
+
+# /api/health returns 503 if there's no successful poll in this long, for an uptime monitor to watch.
+heartbeat_stale_seconds = 300
+
+# Outbreak safety valve: more pushes than this in one poll get logged instead,
+# with a single "N more alerts held back" summary notification.
+max_push_per_poll = 20
+
+# The first run against an empty database archives current alerts without pushing them.
+quiet_first_run = true
+
+# Delete archived alerts older than this many days (0 = keep forever).
+keep_days = 30
+# NWS text products (forecast discussions, statements, ...) are most of the archive, so they go
+# sooner (0 = same as keep_days). One that was pushed is kept as long as alerts are.
+keep_days_products = 7
+
+# National Hurricane Center. Basins: at = Atlantic, ep = Eastern Pacific, cp = Central Pacific.
+nhc_enabled = true
+nhc_basins = ["at", "ep", "cp"]
+
+# Storm Prediction Center: convective, severe probability and fire weather outlooks, and
+# mesoscale discussions.
+spc_enabled = true
+spc_outlook_days = [1, 2, 3]
+spc_extra_outlooks = true
+spc_mds = true
+
+# Space Weather Prediction Center watches, warnings and alerts, and its routine text products.
+swpc_enabled = true
+swpc_text_products = true
+
+# USGS earthquakes. Other feeds: 1.0_day, 4.5_day, significant_day, all_hour (or a full URL).
+usgs_enabled = true
+usgs_feed = "2.5_day"
+
+# Draw alerts that only list zones (most watches and advisories) by looking up each zone's
+# outline once. This many lookups per poll, so a big watch fills in over a minute or two.
+zone_shapes = true
+zone_fetch_per_poll = 40
+
+# Attach a small map of the alert to pushes. Needs public_url (the phone fetches the picture
+# from the dashboard) and Pillow (the "images" extra).
+notification_images = true
+
+[web]
+host = "127.0.0.1"
+port = 8080
+# Long random string; keeps you signed in across restarts. Generate one with: openssl rand -hex 32
+secret_key = ""
+# Where your phone can reach the dashboard. Used for tap-to-open links and notification pictures.
+public_url = ""
+# Optional free CARTO key for a dark dashboard map (https://carto.com/basemaps/apikey/).
+# Use your own key and keep it out of version control. Empty = standard OpenStreetMap tiles.
+map_key = ""
+
+# NWS text products (forecast discussions, storm reports, climate reports, ...). Every office named
+# in your rules gets every product it issues; list extra offices here to pull `types` from them too.
+[nws_products]
+offices = []                                  # e.g. ["OAX"]
+types = ["AFD", "HWO", "RER", "PNS", "LSR"]   # AWIPS product codes, or ["*"] for every product
+poll_interval = 300
+# National products not tied to an office, as "TYPE" or "TYPE/LOCATION". [] turns them off.
+# national = ["SEL", "WWP", "FWD", "SWO/D48", "FFG/MPD", "TSU", "TIB"]

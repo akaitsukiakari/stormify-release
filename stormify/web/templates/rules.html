@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stormify · Rules</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ url_for('static', filename='favicon-32.png') }}" type="image/png" sizes="32x32">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<meta name="theme-color" content="#12161d">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='rules.css') }}">
+</head>
+<body class="rules-page">
+<header class="topbar" id="topbar">
+  <a class="brand" href="/"><span class="bolt">⚡</span>Stormify</a>
+  <span class="muted page-name">Rules</span>
+  <div class="spacer"></div>
+  <span class="muted small" id="dirty"></span>
+  <button class="primary" id="save" disabled>Save</button>
+  <a class="ghost" href="/">Dashboard</a>
+  <span class="muted user-name">{{ user.name }}</span>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab on" data-tab="rules" role="tab">By rule</button>
+  <button class="tab" data-tab="office" role="tab">By office</button>
+  <button class="tab" data-tab="groups" role="tab">Office groups</button>
+  <button class="tab" data-tab="stats" role="tab">What I got</button>
+  <button class="tab" data-tab="mutes" role="tab">Mutes <span class="count" id="mute-count"></span></button>
+</nav>
+
+<section class="pane" id="pane-rules">
+  <div class="toolbar" id="bulk">
+    <label class="check"><input type="checkbox" id="select-all"><span id="sel-count">Select</span></label>
+    <div class="bulk-actions" id="bulk-actions">
+      <button data-bulk="nationwide" title="Every selected rule covers the whole country">Nationwide</button>
+      <button data-bulk="set-offices" title="Replace the offices on every selected rule">Set offices…</button>
+      <button data-bulk="add-offices">Add offices…</button>
+      <button data-bulk="remove-offices">Remove offices…</button>
+      <select data-bulk="group" title="Use a saved office group on the selected rules"><option value="">Apply group…</option></select>
+      <select data-bulk="copy" title="Copy one rule's scope onto the selected rules"><option value="">Copy scope from…</option></select>
+      <button data-bulk="clear-scope" title="Remove every location from the selected rules">Clear scope</button>
+      <span class="sep"></span>
+      <button data-bulk="enable">Turn on</button>
+      <button data-bulk="disable">Turn off</button>
+      <button data-bulk="push">Push</button>
+      <button data-bulk="log">Dashboard only</button>
+      <select data-bulk="priority"><option value="">Loudness…</option><option value="5">5 · urgent</option><option value="4">4 · high</option><option value="3">3 · default</option><option value="2">2 · low</option><option value="1">1 · min</option></select>
+      <button data-bulk="duplicate">Duplicate</button>
+      <button data-bulk="delete" class="danger">Delete</button>
+    </div>
+  </div>
+  <div class="office-bar" id="office-bar" hidden>
+    <span id="office-bar-label"></span>
+    <div class="chipbox" id="office-bar-input"></div>
+    <button class="primary" id="office-bar-ok">Apply</button>
+    <button id="office-bar-cancel">Cancel</button>
+  </div>
+  <div class="finder">
+    <label for="find"><b>Find or start a rule</b> <span class="muted small">Search offices, cities, alert types, tags and risk levels</span></label>
+    <input id="find" type="search" autocomplete="off" placeholder="Try Omaha, Green Bay, JAN, geomagnetic, PDS, marginal, severe…">
+    <div id="find-results"></div>
+  </div>
+
+  <details class="guide" id="guide" open>
+    <summary>How rules work</summary>
+    <div class="guide-body">
+      <ol>
+        <li><b>Every alert lands on the dashboard</b> no matter what. Rules only decide which ones <b>also push to your phone</b>.</li>
+        <li>A rule matches an alert when <b>Which products</b> and <b>Where</b> both fit. Leave a box empty to mean "any".</li>
+        <li><b>Text filters</b> narrow it down after that. An alert that matches a rule but fails its filters goes to the dashboard, with the reason in the feed.</li>
+        <li>If several rules match, you get <b>one</b> push, at the loudest matching rule's loudness. "Dashboard only" rules never push, so use them to keep things quiet on purpose.</li>
+        <li>A <b>catch-all</b> rule only gets alerts none of your other rules cover. Use one for "everything else from OAX goes to the dashboard" (or pushes quietly) while your other rules pick what buzzes.</li>
+        <li>Nothing changes until you press <b>Save</b>. <b>Check against the last 48 h</b> shows what each rule would have pushed. In a rule's editor, <b>Try it</b> sends a test push and lists what the rule matched in the last two weeks.</li>
+      </ol>
+      <p class="muted small">Hover or tap a <span class="tip-sample">?</span> next to any box for what it does. Start from a recipe:</p>
+      <div class="starters">
+        <button type="button" data-starter="office-all" title="Every alert, outlook and text product from one office">Everything from an office</button>
+        <button type="button" data-starter="office-ww" title="Watches and warnings (emergencies included) from the offices you pick">Watches + warnings for offices</button>
+        <button type="button" data-starter="pds" title="Any PDS watch, warning or discussion in the country">PDS anywhere</button>
+        <button type="button" data-starter="spc-big" title="SPC Day 1-3 Moderate or High risk outlooks">SPC Moderate/High risk</button>
+        <button type="button" data-starter="quiet" title="Keep a kind of alert off your phone">Dashboard-only rule</button>
+        <button type="button" data-starter="rest" title="A catch-all for whatever your other rules don't cover from an office">Everything else from an office</button>
+        <button type="button" data-starter="quake-near" title="Magnitude 3 and up within 200 miles of a place; change the place and distance">Earthquakes near a place</button>
+        <button type="button" data-starter="quake-conus" title="Magnitude 3.5 and up anywhere in the lower 48 states (not Alaska or Hawaii)">Earthquakes in the lower 48</button>
+        <button type="button" data-starter="quake-big" title="Magnitude 6.5 and up anywhere in the world">Big earthquakes worldwide</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="row-actions">
+    <button id="add-rule">+ New rule</button>
+    <button id="preview" title="Run these rules over the alerts from the last 48 hours">Check against the last 48 h</button>
+    <label class="ghost file">Import JSON<input type="file" id="import" accept=".json,application/json" hidden></label>
+    <a class="ghost" href="/api/rules?download=1">Export JSON</a>
+    <button id="text-open" title="Copy your rules as text, or paste rules in">Copy / paste as text…</button>
+    <button id="wipe" class="danger" title="Delete every rule and start over">Delete all rules…</button>
+    <span class="muted small" id="preview-note"></span>
+  </div>
+  <div class="text-box" id="text-box" hidden>
+    <p class="muted small">Your rules as text. Copy it out to keep or share, or paste rules here (from an export, a file, or a chat) and add them. Pasted rules aren't kept until you press Save.</p>
+    <textarea id="text-rules" rows="12" spellcheck="false" autocomplete="off"></textarea>
+    <div class="text-actions">
+      <button id="text-copy">Copy</button>
+      <button id="text-add" class="primary" title="Add the pasted rules after the ones you have">Add pasted rules</button>
+      <button id="text-replace" class="danger" title="Swap all your rules for the pasted ones">Replace all with pasted</button>
+      <button id="text-reset" title="Put your current rules back in the box">Show my rules</button>
+      <button id="text-close">Close</button>
+      <span class="muted small" id="text-note"></span>
+    </div>
+  </div>
+  <div class="wipe-box" id="wipe-box" hidden>
+    <p><b>Delete all <span id="wipe-count"></span>?</b> This happens right away and can't be undone here. <a href="/api/rules?download=1">Export JSON</a> first if you might want them back.</p>
+    <label>Type <b>confirm</b> to delete them <input id="wipe-word" autocomplete="off" spellcheck="false" placeholder="confirm"></label>
+    <button class="danger" id="wipe-ok" disabled>Delete all rules</button>
+    <button id="wipe-cancel">Cancel</button>
+  </div>
+  <div class="sets" id="sets" hidden></div>
+  <div id="rule-list"></div>
+</section>
+
+<section class="pane" id="pane-office" hidden>
+  <div class="toolbar">
+    <span class="muted">Office</span>
+    <div class="suggest-wrap"><input id="office-pick" placeholder="Type a code or city (Oax, Omaha…)" autocomplete="off"><div class="suggest" hidden></div></div>
+    <span class="muted small" id="office-name"></span>
+  </div>
+  <div class="row-actions" id="office-actions" hidden>
+    <button id="office-add-all">Add to every rule</button>
+    <button id="office-remove-all">Remove from every rule</button>
+  </div>
+  <div id="office-list"><div class="empty">Pick an office to see and change which rules cover it.</div></div>
+</section>
+
+<section class="pane" id="pane-groups" hidden>
+  <p class="muted small help">A group is a saved list of offices, like "my home offices". Rules that use a group follow it, so editing the group here changes every rule that uses it.</p>
+  <div class="row-actions"><button id="add-group">+ New group</button></div>
+  <div id="group-list"></div>
+</section>
+
+<section class="pane" id="pane-stats" hidden>
+  <p class="muted small help">Every push that reached your phone, counted by alert type, office and the rule that sent it. Use <b>Change</b> on a row to stop it, quiet it or keep only its first issuance, in that rule alone or everywhere. Nothing is kept until you press Save; the "with your changes" column shows what your unsaved rules would have sent instead.</p>
+  <div class="toolbar">
+    <select id="stats-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+    <select id="stats-rule"><option value="">Every rule</option></select>
+    <input id="stats-find" type="search" placeholder="Filter by type or office" autocomplete="off">
+    <button id="stats-refresh">Refresh</button>
+    <span class="muted small" id="stats-note"></span>
+  </div>
+  <div id="stats-list"><div class="empty">Loading…</div></div>
+</section>
+
+<section class="pane" id="pane-mutes" hidden>
+  <p class="muted small help">A mute keeps a kind of alert off your phone no matter which rules cover it. It still lands on the dashboard. Emergencies always push. A snooze is a mute that ends by itself. You can also add these from an opened alert's <b>Remove from my alerts</b>.</p>
+  <div class="mute-add">
+    <label><span>Alert types</span><div id="mute-events"></div></label>
+    <label><span>From offices <span class="muted small">(empty = anywhere)</span></span><div id="mute-offices"></div></label>
+    <label><span>For</span><select id="mute-hours"><option value="">Until I remove it</option><option value="6">6 hours</option><option value="12">12 hours</option><option value="24">1 day</option><option value="72">3 days</option><option value="168">1 week</option></select></label>
+    <button id="mute-add" class="primary">Add mute</button>
+  </div>
+  <div id="mute-list"></div>
+</section>
+
+<script src="{{ url_for('static', filename='offices.js') }}"></script>
+<script src="{{ url_for('static', filename='rules.js') }}"></script>
+</body>
+</html>

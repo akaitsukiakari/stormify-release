@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stormify</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ url_for('static', filename='favicon-32.png') }}" type="image/png" sizes="32x32">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<meta name="theme-color" content="#12161d">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="dash" data-map-key="{{ map_key }}">
+<header class="topbar">
+  <div class="brand"><span class="bolt">⚡</span>Stormify</div>
+  <div class="health" id="health" title="Poller status"><span class="dot"></span><span id="health-text">checking…</span></div>
+  <div class="spacer"></div>
+  <button class="ghost" id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
+  <nav class="menu" id="menu">
+    <button class="ghost" id="test-btn" title="Send a test notification">Test push</button>
+    <button class="ghost" id="settings-btn" title="Dashboard settings">Settings</button>
+    <a class="ghost" href="/rules">Rules</a>
+    <span class="muted">{{ user.name }}</span>
+    <a class="ghost" href="/logout">Sign out</a>
+  </nav>
+</header>
+
+<section class="filters" id="filters">
+  <div class="filters-bar">
+    <button class="ghost" id="f-toggle" aria-expanded="true" aria-controls="filters-body">Filters</button>
+    <span class="muted small" id="f-summary"></span>
+  </div>
+  <div class="filters-body" id="filters-body">
+    <select id="f-hours" title="Time range">
+      <option value="1">Last hour</option>
+      <option value="6">Last 6 h</option>
+      <option value="24" selected>Last 24 h</option>
+      <option value="72">Last 3 days</option>
+      <option value="168">Last 7 days</option>
+      <option value="0">All time</option>
+    </select>
+    <select id="f-action" title="Delivery">
+      <option value="">Pushed + logged</option>
+      <option value="push">Pushed only</option>
+      <option value="log">Logged only</option>
+    </select>
+    <div class="chips" id="f-kinds"></div>
+    <div class="ms" id="f-office" data-placeholder="Offices" data-noun="offices"></div>
+    <div class="ms" id="f-event" data-placeholder="Event types" data-noun="event types"></div>
+    <input id="f-q" type="search" placeholder="Search text (PDS, hail…)">
+    <label class="check"><input type="checkbox" id="f-active">Active only</label>
+  </div>
+</section>
+
+<!-- Keeps the dark map's gray borders and roads and drops its land and bluish water to black, so the
+     copy laid over radar and shapes (blended "screen") adds only the lines. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="linework" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="16 0 -12 0 -0.22  16 0 -12 0 -0.22  16 0 -12 0 -0.22  0 0 0 1 0"/></filter></svg>
+<main class="layout" id="layout">
+  <div id="map"></div>
+  <!-- On a phone this is a sheet over the bottom of the map: drag its bar up for more list, down for
+       more map. It's the only thing that scrolls. An opened alert takes the sheet over. -->
+  <div class="feed" id="feed">
+    <div class="feed-head" id="feed-head"><span class="grip" aria-hidden="true"></span><span id="count">Loading…</span><span class="muted small" id="updated"></span></div>
+    <div id="list"></div>
+    <div class="sheet" id="sheet" hidden aria-label="Alert details">
+      <div class="sheet-head" id="sheet-head"><span class="grip" aria-hidden="true"></span><button class="ghost" id="sheet-close" aria-label="Back to the list">‹ List</button><span class="muted small" id="sheet-label"></span></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+  <!-- Everything that changes what the map shows, behind one button. -->
+  <aside class="panel" id="layers" hidden aria-label="Map layers">
+    <div class="panel-head"><b>Map layers</b><button class="ghost" id="lp-close" aria-label="Close">✕</button></div>
+    <div class="panel-body">
+      <section>
+        <h3>Weather</h3>
+        <label class="switch"><input type="checkbox" id="lp-radar"><span>Radar</span></label>
+        <label class="switch"><input type="checkbox" id="lp-ptype"><span>Precip type</span></label>
+        <label class="switch"><input type="checkbox" id="lp-reports"><span>Storm reports</span>
+          <span class="dots muted small"><i style="--c:#ff3b30"></i>tornado <i style="--c:#34c759"></i>hail <i style="--c:#4da3ff"></i>wind <i style="--c:#5ad1c6"></i>flood <i style="--c:#ffffff"></i>winter</span></label>
+        <label class="slider"><span>Opacity</span><input type="range" id="lp-opacity" min="10" max="100" step="5"><output id="lp-opacity-out"></output></label>
+      </section>
+      <section>
+        <h3>Alerts on the map</h3>
+        <div class="chips" id="lp-presets">
+          <button type="button" class="chip" data-preset="warnings" title="Hide watches, advisories and statements">Warnings only</button>
+          <button type="button" class="chip" data-preset="nomarine" title="Hide small craft, gale and other marine alerts">Hide marine</button>
+          <button type="button" class="chip" data-preset="mine" title="Hide alerts from offices your rules don't name">My offices only</button>
+        </div>
+      </section>
+      <section id="lp-outlook-box">
+        <h3>SPC outlooks</h3>
+        <div class="chips" id="lp-outlooks"></div>
+      </section>
+      <section id="lp-legend"><h3>Legend</h3></section>
+    </div>
+  </aside>
+</main>
+
+<div class="overlay" id="settings" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <h2 id="settings-title">Dashboard settings</h2>
+    <label class="field">Share image theme
+      <select id="s-share-theme">
+        <option value="auto">Follow device</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <p class="muted small">How pictures from an alert's Share button look.</p>
+    <div class="field">Home view
+      <div class="row">
+        <button type="button" id="s-home-here">Use the map as it is now</button>
+        <button type="button" id="s-home-gps">Use my location</button>
+        <button type="button" id="s-home-clear">Clear</button>
+      </div>
+    </div>
+    <p class="muted small" id="s-home-note"></p>
+    <div class="dialog-foot"><button type="button" id="s-done">Done</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="share-preview" hidden>
+  <div class="dialog preview" role="dialog" aria-modal="true" aria-label="Share as image">
+    <div class="preview-img"><img id="sp-img" alt="The alert as a picture"></div>
+    <div class="dialog-foot">
+      <button type="button" id="sp-share" class="primary">Share</button>
+      <a class="ghost" id="sp-download">Download</a>
+      <button type="button" id="sp-copy">Copy</button>
+      <button type="button" id="sp-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="{{ url_for('static', filename='offices.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

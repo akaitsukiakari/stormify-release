@@ -1,0 +1,31 @@
+{
+  "stormify_rules": 1,
+  "rules": [
+    {
+      "name": "Atlantic and Pacific storms, when they change",
+      "events": ["Tropical Cyclone Public Advisory"],
+      "tags_any": ["atlantic", "east-pacific"],
+      "scope": {"offices": ["NHC"]},
+      "action": "push",
+      "priority": 3,
+      "on_update": "significant"
+    },
+    {
+      "name": "Atlantic and Pacific storms, special updates",
+      "events": ["Tropical Cyclone Update"],
+      "tags_any": ["atlantic", "east-pacific"],
+      "scope": {"offices": ["NHC"]},
+      "action": "push",
+      "priority": 3,
+      "on_update": "any"
+    },
+    {
+      "name": "New coastal storm watches",
+      "events": ["Hurricane Watch", "Storm Surge Watch"],
+      "scope": {"nationwide": true},
+      "action": "push",
+      "priority": 3,
+      "on_update": "new_only"
+    }
+  ]
+}

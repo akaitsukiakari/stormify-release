@@ -1,0 +1,425 @@
+:root {
+  --bg: #0b0e13;
+  --panel: #12161d;
+  --panel-2: #181d26;
+  --line: #242b37;
+  --text: #e6e9ef;
+  --muted: #8b94a5;
+  --accent: #5eb3ff;
+  --push: #ff6b3d;
+  --ok: #3ddc84;
+  --bad: #ff4757;
+  --radius: 10px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-size: 14px; }
+a { color: var(--accent); text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+button, .ghost, select, input {
+  font: inherit; color: var(--text); background: var(--panel-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+}
+button { cursor: pointer; }
+button:hover, .ghost:hover { border-color: var(--accent); }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+.brand { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; display: flex; align-items: center; gap: 6px; }
+.brand.big { font-size: 30px; }
+.bolt { color: #ffd23f; }
+
+.topbar {
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+  background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.spacer { flex: 1; }
+.menu { display: contents; }
+#menu-btn { display: none; }
+.health { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.health .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.health.ok .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.health.stale .dot { background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+
+.filters {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px;
+  border-bottom: 1px solid var(--line); background: var(--panel);
+}
+/* The toggle sits inline with the filters while they're open; collapsed, it's one short row
+   with a summary of what's applied. */
+.filters-bar, .filters-body { display: contents; }
+.filters.collapsed .filters-body { display: none; }
+.filters.collapsed { flex-wrap: nowrap; align-items: center; padding: 6px 16px; }
+#f-summary { display: none; }
+.filters.collapsed #f-summary { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#f-toggle { flex: none; }
+#f-toggle::after { content: " ▴"; color: var(--muted); }
+.filters.collapsed #f-toggle::after { content: " ▾"; }
+.filters input { min-width: 150px; }
+.filters input[type="checkbox"] { min-width: 0; padding: 0; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); font-size: 12px;
+}
+.chip.on { background: var(--accent); border-color: var(--accent); color: #04111f; font-weight: 600; }
+.check { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+
+/* Map + feed fill whatever height is left under the header and filters, however much they wrap. */
+body.dash { display: flex; flex-direction: column; }
+.layout { display: grid; grid-template-columns: 1fr 460px; grid-template-rows: minmax(0, 1fr); flex: 1 1 0; min-height: 400px; }
+#map { height: 100%; background: #0e1218; }
+.feed { overflow-y: auto; border-left: 1px solid var(--line); background: var(--bg); }
+.grip { display: none; }
+.feed-head {
+  position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between;
+  padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); font-weight: 600;
+}
+
+.card {
+  border-bottom: 1px solid var(--line); padding: 10px 14px 10px 16px; cursor: pointer;
+  position: relative; transition: background 0.1s;
+}
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--muted)); }
+.card:hover { background: var(--panel); }
+.card.sel { background: var(--panel-2); }
+.card .title { font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.card .actions { margin-left: auto; display: inline-flex; gap: 6px; }
+.card .jump, .card .share {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; font-size: 12px; font-weight: 600; color: var(--accent);
+}
+.card .share { padding: 3px 8px; }
+.card .share.working { opacity: 0.5; cursor: progress; }
+.card .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.card .times { font-size: 12px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.card .reason { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.card pre {
+  display: none; white-space: pre-wrap; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0 2px;
+}
+.card.open pre { display: block; }
+.card .picture { display: none; margin: 8px 0 2px; }
+.card.open .picture { display: block; }
+.card .picture img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.card .remove { display: none; margin-top: 8px; font-size: 12px; }
+.card.open .remove { display: block; }
+.card .remove:empty { display: none; }
+.card .remove > button, .remove-choices > button { padding: 5px 10px; font-size: 12px; }
+.remove-choices[hidden] { display: none; }
+.remove-choices { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.remove-choices > button { text-align: left; }
+.remove-note { margin-bottom: 6px; }
+button.link { background: none; border: none; padding: 0; color: var(--accent); font-size: 12px; }
+.remove-choices > span { margin-top: 2px; color: var(--muted); }
+.badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 4px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+}
+.badge.push { background: var(--push); border-color: var(--push); color: #1a0700; }
+.badge.tag { background: #ff2e63; border-color: #ff2e63; color: #fff; }
+.badge.upd { color: var(--accent); border-color: var(--accent); }
+.empty { padding: 40px 16px; text-align: center; color: var(--muted); }
+.empty.small { padding: 14px 16px 24px; }
+.more { display: block; width: calc(100% - 28px); margin: 12px 14px; padding: 10px; }
+
+/* Phone: an opened alert takes the list's place in the sheet (see the phone layout below). */
+.sheet[hidden] { display: none; }
+.sheet-head {
+  position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; align-items: center;
+  padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.sheet-head button { padding: 4px 10px; }
+.sheet .card { cursor: default; border-bottom: none; }
+.sheet .card:hover { background: none; }
+
+.leaflet-container { background: #0e1218; font: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); }
+
+/* Hover/tap labels on map shapes: wrap long names instead of running off the edge, and let the
+   map show through a little. app.js keeps them inside the map's edges. */
+.leaflet-tooltip {
+  background: rgba(18, 22, 29, 0.72); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); padding: 4px 8px;
+  font-size: 13px; line-height: 1.35; white-space: normal; width: max-content;
+  max-width: min(360px, calc(100vw - 32px)); overflow-wrap: break-word;
+}
+.leaflet-tooltip-left::before { border-left-color: rgba(18, 22, 29, 0.72); }
+.leaflet-tooltip-right::before { border-right-color: rgba(18, 22, 29, 0.72); }
+.leaflet-tooltip-top::before { border-top-color: rgba(18, 22, 29, 0.72); }
+.leaflet-tooltip-bottom::before { border-bottom-color: rgba(18, 22, 29, 0.72); }
+/* Nudged back on screen: the arrow would no longer point at the spot. */
+.leaflet-tooltip.nudged::before { display: none; }
+@media (max-width: 600px) {
+  .leaflet-tooltip { font-size: 12px; max-width: min(220px, calc(100vw - 32px)); }
+}
+
+.login-page { display: grid; place-items: center; min-height: 100vh; }
+.login-card {
+  width: min(360px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px;
+}
+.login-card label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.login-card button { background: var(--accent); color: #04111f; font-weight: 700; border: none; padding: 10px; }
+.error { background: rgba(255, 71, 87, 0.15); border: 1px solid var(--bad); padding: 8px 10px; border-radius: 8px; }
+
+.toast {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--panel-2);
+  border: 1px solid var(--line); padding: 10px 14px; border-radius: 8px; z-index: 1000;
+}
+
+/* ---- Phone: the map fills the screen and the list is a sheet over its lower part. Nothing but
+   the sheet scrolls, so a swipe is never a guess between the page, the list and an alert's text. */
+@media (max-width: 900px) {
+  html, body.dash { height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+  .topbar { padding: 6px 12px; flex-wrap: nowrap; position: relative; z-index: 1300; }
+  .brand { font-size: 16px; }
+  .health { min-width: 0; }
+  #health-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #menu-btn { display: block; flex: none; }
+  .menu {
+    display: none; position: absolute; right: 8px; top: calc(100% + 4px); flex-direction: column; align-items: stretch;
+    gap: 6px; padding: 10px; min-width: 170px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  }
+  .menu.open { display: flex; }
+  .menu > * { text-align: left; }
+  .menu .ghost { padding: 9px 12px; }
+
+  /* The filters fold to one line; opened, they drop over the map instead of pushing it down. */
+  .filters { position: relative; z-index: 1200; flex-wrap: nowrap; align-items: center; padding: 5px 12px; }
+  .filters-bar { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  #f-summary { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .filters-body {
+    display: flex; flex-wrap: wrap; gap: 8px; position: absolute; left: 0; right: 0; top: 100%;
+    padding: 10px 12px 12px; background: var(--panel); border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); max-height: 70dvh; overflow-y: auto;
+  }
+  .filters input { min-width: 0; flex: 1 1 140px; }
+
+  .layout { display: block; position: relative; flex: 1 1 0; min-height: 0; }
+  #map { position: absolute; inset: 0; height: auto; }
+  #map .leaflet-bottom { bottom: var(--under, 0px); }
+  #map .leaflet-control-zoom { display: none; }  /* pinch to zoom */
+  .feed {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 1001; height: 50%;
+    border-left: none; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5); overscroll-behavior: contain;
+  }
+  .feed[data-snap="peek"] { overflow: hidden; }
+  .feed[data-snap="full"] { border-radius: 0; }
+  .feed-head, .sheet-head { touch-action: none; padding-top: 14px; user-select: none; border-radius: 14px 14px 0 0; }
+  .grip {
+    display: block; position: absolute; left: 50%; top: 5px; width: 40px; height: 4px; margin-left: -20px;
+    border-radius: 2px; background: var(--muted); opacity: 0.6;
+  }
+  .feed.detail > .feed-head, .feed.detail > #list { display: none; }
+  .card { padding: 12px 14px 12px 16px; }
+  .card .actions button { padding: 6px 11px; }
+  /* An opened alert's text reads as text: no box of its own to scroll, and a size you can read. */
+  .sheet .card pre { font-size: 13px; line-height: 1.5; border: none; background: none; padding: 4px 0 24px; }
+  .sheet .card.has-prose:not(.raw) > pre { display: none; }
+  .sheet .card.raw .prose > :not(button) { display: none; }
+  .prose { font-size: 15px; line-height: 1.5; padding: 6px 0 28px; }
+  .prose p { margin: 0 0 12px; }
+  .prose h4 { margin: 14px 0 8px; font-size: 15px; }
+  .prose pre.table { display: block; overflow-x: auto; white-space: pre; font-size: 12px; margin: 0 0 12px; padding: 10px; border: 1px solid var(--line); background: var(--panel); }
+}
+/* Wide screens: opened alerts unfold in the list, so the sheet's pane is never used. */
+@media (min-width: 901px) { .sheet { display: none; } }
+
+/* ---- Buttons on the map, and the Layers panel they open ---- */
+.map-buttons { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.map-buttons button {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 11px; font-weight: 600;
+  background: rgba(18, 22, 29, 0.92); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.map-buttons #home-btn { width: 36px; padding: 0; justify-content: center; }
+.map-buttons button.on { border-color: var(--accent); color: var(--accent); }
+.panel {
+  position: absolute; top: 10px; right: 10px; z-index: 1002; width: 300px; max-height: calc(100% - 20px);
+  display: flex; flex-direction: column; background: rgba(18, 22, 29, 0.97); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55); cursor: default;
+}
+.panel[hidden] { display: none; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); }
+.panel-head button { padding: 3px 9px; }
+.panel-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 14px 12px; }
+.panel section { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.panel section:last-child { border-bottom: none; }
+.panel section[hidden] { display: none; }
+.panel h3 { margin: 0; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.panel .switch { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.panel .switch input, .panel .slider input { accent-color: var(--accent); margin: 0; padding: 0; }
+.panel .switch input { width: 18px; height: 18px; }
+.panel .slider { display: flex; align-items: center; gap: 10px; }
+.panel .slider input { flex: 1; min-width: 0; }
+.panel .slider output { min-width: 4ch; text-align: right; color: var(--muted); }
+.panel .chip { cursor: pointer; }
+.panel .chip:disabled { opacity: 0.4; cursor: default; }
+.panel .legend { background: none; border: none; box-shadow: none; max-width: none; max-height: none; overflow: visible; }
+.panel .legend-head { display: none; }
+.panel .legend-body { padding: 0; }
+.panel .legend-row { padding: 3px 0; }
+@media (max-width: 900px) {
+  .panel {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 78dvh; z-index: 1250;
+    border-radius: 14px 14px 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom);
+    background: var(--panel);
+  }
+  .panel .chip { padding: 8px 13px; font-size: 13px; }
+  .panel .legend { font-size: 13px; }
+  .panel .legend-row { padding: 6px 0; }
+}
+.map-note {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--under, 0px) + 28px); z-index: 900;
+  padding: 5px 12px; font-size: 12px; color: var(--muted); pointer-events: none; white-space: nowrap;
+  background: rgba(18, 22, 29, 0.92); border: 1px solid var(--line); border-radius: 999px;
+}
+.map-note[hidden] { display: none; }
+/* Several alerts under one tap: pick one. */
+.pick-popup .leaflet-popup-content { margin: 8px; }
+.pick { display: flex; flex-direction: column; gap: 4px; max-height: 240px; overflow-y: auto; min-width: 200px; }
+.pick-row {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left;
+  border-left: 4px solid var(--c, var(--muted)); padding: 6px 9px; font-size: 13px;
+}
+.pick-row span { font-size: 11px; }
+.dialog .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.dialog .row button:disabled { opacity: 0.4; cursor: default; }
+
+.legend {
+  background: rgba(18, 22, 29, 0.92); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--text); font-size: 12px; max-width: 260px; max-height: 45vh; overflow-y: auto;
+  overscroll-behavior: contain; touch-action: pan-y;  /* a swipe in the legend never scrolls the page */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.legend-empty { color: var(--muted); padding: 2px 0; }
+.legend-head {
+  display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px;
+  font-weight: 700; cursor: pointer; user-select: none;
+}
+.legend-toggle::after { content: "▾"; color: var(--muted); }
+.legend.collapsed .legend-toggle::after { content: "▸"; }
+.legend.collapsed .legend-body { display: none; }
+.legend-body { padding: 0 10px 8px; display: flex; flex-direction: column; gap: 5px; }
+.legend-row { display: flex; align-items: center; gap: 8px; line-height: 1.25; }
+.legend-row svg { flex: none; }
+.legend-row[data-key] { cursor: pointer; user-select: none; border-radius: 4px; }
+.legend-row[data-key]:hover { background: rgba(255, 255, 255, 0.06); }
+.legend-row.off { opacity: 0.4; }
+.legend-row.off > span { text-decoration: line-through; }
+.legend-all { display: flex; gap: 6px; }
+.legend-all button {
+  flex: 1; background: transparent; color: var(--text); border: 1px solid var(--line);
+  border-radius: 4px; padding: 3px 6px; font: inherit; font-size: 11px; cursor: pointer;
+}
+.legend-all button:disabled { opacity: 0.4; cursor: default; }
+.legend-note { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+/* Multi-select filter dropdowns (offices, event types). */
+.ms { position: relative; }
+.ms-btn { min-width: 150px; max-width: 260px; text-align: left; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-btn::after { content: " ▾"; color: var(--muted); }
+.ms-btn.on { color: var(--text); border-color: var(--accent); }
+.ms-pop {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 1100; width: min(300px, calc(100vw - 32px));
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column;
+}
+.ms-pop[hidden] { display: none; }
+.filters .ms-search { margin: 8px; min-width: 0; }
+.ms-list { max-height: 280px; overflow-y: auto; padding: 0 4px; }
+.ms-row { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; cursor: pointer; line-height: 1.25; }
+.ms-row:hover { background: var(--panel-2); }
+.filters .ms-row input { min-width: 0; padding: 0; margin: 0; flex: none; accent-color: var(--accent); }
+.ms-none { padding: 8px 6px; }
+.ms-foot { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-top: 1px solid var(--line); }
+.ms-foot button { padding: 3px 10px; font-size: 12px; }
+@media (max-width: 900px) {
+  .ms { flex: 1 1 140px; }
+  .ms-btn { width: 100%; min-width: 0; max-width: none; }
+}
+
+/* Loading pill over the top of the map. */
+.busy {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  display: flex; align-items: center; gap: 8px; padding: 5px 12px; font-size: 12px; pointer-events: none;
+  background: rgba(18, 22, 29, 0.92); border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.busy[hidden] { display: none; }
+.spin {
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Dashboard settings and the "share as image" preview: a box over a dimmed page. */
+.overlay {
+  position: fixed; inset: 0; z-index: 1200; background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.overlay[hidden] { display: none; }
+.dialog {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+  width: min(380px, 100%); display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.dialog h2 { margin: 0; font-size: 16px; }
+.dialog p { margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.dialog-foot { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.dialog-foot [hidden] { display: none; }
+.dialog-foot .ghost { display: inline-flex; align-items: center; }
+.dialog .primary { background: var(--accent); border-color: var(--accent); color: #04111f; font-weight: 700; }
+.dialog.preview { width: min(560px, 100%); max-height: calc(100vh - 32px); padding: 12px; }
+.preview-img { min-height: 0; overflow-y: auto; border-radius: 8px; border: 1px solid var(--line); }
+.preview-img img { display: block; width: 100%; height: auto; }
+
+/* Precip type: play/pause, frame time and color key, bottom right while the layer is on. */
+.ptype-box {
+  background: rgba(18, 22, 29, 0.92); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); padding: 6px 8px;
+  font: 12px/1.3 system-ui, sans-serif; max-width: 220px;
+}
+.ptype-box[hidden] { display: none; }
+.ptype-box .pt-head { display: flex; align-items: center; gap: 8px; }
+.ptype-box .pt-title { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ptype-box .pt-title::after { content: " ▾"; color: var(--muted); font-weight: 400; }
+.ptype-box.folded .pt-title::after { content: " ▸"; }
+.ptype-box.folded .pt-key { display: none; }
+.ptype-box .pt-time { margin-left: auto; white-space: nowrap; }
+.ptype-box .pt-play {
+  width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2);
+  color: inherit; cursor: pointer; padding: 0; font-size: 11px; flex: none;
+}
+.ptype-box .pt-play:disabled { opacity: 0.4; cursor: default; }
+.ptype-box .pt-key { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin-top: 6px; }
+.ptype-box .pt-key span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ptype-box .pt-key i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+@media (max-width: 700px) { .ptype-box { font-size: 11px; } }
+.ptype-box .pt-key.pt-img { display: block; }
+.ptype-box .pt-key img { max-width: 100%; display: block; }
+
+/* Radar loop control: the precip type box's look, without a key. */
+.radar-box .pt-head b { font-weight: 600; }
+/* Storm report dots: the key beside the switch, and a tapped report's details. */
+.panel .switch { flex-wrap: wrap; }
+.panel .dots { flex-basis: 100%; padding-left: 28px; display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.panel .dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); border: 1px solid #10141a; margin-right: 3px; }
+.report { display: flex; flex-direction: column; gap: 3px; font-size: 13px; min-width: 180px; }
+
+/* "Remove from my alerts": choices by rule, then account-wide mutes */
+.remove-rule { margin-top: 6px; }
+.remove-then select { font-size: 12px; padding: 3px 6px; }
+.remove-phrase { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: inherit !important; margin: 0 !important; }
+.remove-phrase input { font-size: 12px; padding: 5px 8px; width: 190px; max-width: 60vw; }
+.remove-phrase button { padding: 5px 10px; font-size: 12px; }
+
+/* Map contrast: brighter base linework, and borders and place names kept above radar and shapes. */
+.base-tiles { filter: brightness(1.7) contrast(1.05); }
+.leaflet-linework-pane { pointer-events: none; mix-blend-mode: screen; filter: url(#linework); opacity: .9; }
+.leaflet-placenames-pane { pointer-events: none; filter: brightness(1.9); }

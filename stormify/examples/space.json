@@ -1,0 +1,20 @@
+{
+  "stormify_rules": 1,
+  "rules": [
+    {
+      "name": "Northern lights might reach Nebraska",
+      "events": ["Geomagnetic Storm Watch"],
+      "tags_any": ["g4", "g5"],
+      "scope": {"offices": ["SWPC"]},
+      "action": "push",
+      "priority": 2,
+      "on_update": "new_only"
+    },
+    {
+      "name": "Radio blackouts (dashboard only)",
+      "tags_any": ["radio"],
+      "scope": {"offices": ["SWPC"]},
+      "action": "log"
+    }
+  ]
+}

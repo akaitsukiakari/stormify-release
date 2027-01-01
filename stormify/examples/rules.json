@@ -1,0 +1,66 @@
+{
+  "stormify_rules": 1,
+  "rules": [
+    {
+      "name": "Tornado emergencies, Plains and mid-South",
+      "events": ["Tornado Warning"],
+      "tags_any": ["emergency"],
+      "scope": {"states": ["NE", "KS", "OK", "MO", "AR", "TN"]},
+      "action": "push",
+      "priority": 5,
+      "on_update": "any",
+      "on_cancel": true
+    },
+    {
+      "name": "Tornado warnings, central Plains",
+      "events": ["Tornado Warning"],
+      "scope": {"states": ["NE", "IA", "KS", "MO", "OK", "SD"]},
+      "action": "push",
+      "priority": 4,
+      "on_update": "significant"
+    },
+    {
+      "name": "Severe weather watches, central Plains",
+      "events": ["Tornado Watch", "Severe Thunderstorm Watch"],
+      "scope": {"states": ["NE", "IA", "KS", "MO", "OK", "SD"]},
+      "action": "push",
+      "priority": 3,
+      "on_update": "new_only"
+    },
+    {
+      "name": "Thunderstorm winds of 70 mph or more, central Plains",
+      "events": ["Severe Thunderstorm Warning"],
+      "min_wind_mph": 70,
+      "scope": {"states": ["NE", "IA", "KS", "MO", "OK", "SD"]},
+      "action": "push",
+      "priority": 4,
+      "on_update": "significant"
+    },
+    {
+      "name": "Warnings from eastern Nebraska and Iowa",
+      "kinds": ["Warning"],
+      "scope": {"offices": ["OAX", "DMX", "DVN"]},
+      "exceptions": [
+        {"events": ["Flood Warning"], "then": "quiet"}
+      ],
+      "action": "push",
+      "priority": 4,
+      "on_update": "significant"
+    },
+    {
+      "name": "Omaha weather statements about funnel clouds",
+      "events": ["Special Weather Statement"],
+      "scope": {"offices": ["OAX"]},
+      "filters": {"include_any": ["funnel cloud", "landspout"]},
+      "action": "push",
+      "priority": 3,
+      "on_update": "new_only"
+    },
+    {
+      "name": "Heat, wind and winter advisories (dashboard only)",
+      "events": ["Heat Advisory", "Wind Advisory", "Winter Weather Advisory"],
+      "scope": {"offices": ["OAX", "DMX", "DVN"]},
+      "action": "log"
+    }
+  ]
+}

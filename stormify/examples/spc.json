@@ -1,0 +1,29 @@
+{
+  "stormify_rules": 1,
+  "rules": [
+    {
+      "name": "Critical fire weather near North Platte or Hastings",
+      "events": ["Day 1 Fire Weather Outlook", "Day 2 Fire Weather Outlook"],
+      "tags_any": ["fire-critical", "fire-extreme"],
+      "scope": {"offices": ["LBF", "GID"]},
+      "action": "push",
+      "priority": 3,
+      "on_update": "new_only"
+    },
+    {
+      "name": "Snow and ice discussions, Nebraska and Iowa",
+      "events": ["Mesoscale Discussion"],
+      "tags_any": ["winter"],
+      "scope": {"states": ["NE", "IA"]},
+      "action": "push",
+      "priority": 2,
+      "on_update": "new_only"
+    },
+    {
+      "name": "Severe weather outlooks that cover Omaha (dashboard only)",
+      "events": ["Day 1 Convective Outlook", "Day 2 Convective Outlook"],
+      "scope": {"offices": ["OAX"]},
+      "action": "log"
+    }
+  ]
+}

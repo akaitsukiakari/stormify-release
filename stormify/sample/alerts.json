@@ -1,0 +1,954 @@
+{
+ "type": "FeatureCollection",
+ "title": "Made-up alerts for the Stormify demo",
+ "sample_time": "2026-06-01T23:00:00+00:00",
+ "features": [
+  {
+   "id": "stormify-sample.toa",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -97.9,
+       40.0
+      ],
+      [
+       -95.1,
+       40.0
+      ],
+      [
+       -94.7,
+       42.3
+      ],
+      [
+       -97.5,
+       42.3
+      ],
+      [
+       -97.9,
+       40.0
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.toa",
+    "areaDesc": "Lancaster, NE; Saunders, NE; Sarpy, NE; Cass, NE; Mills, IA; Pottawattamie, IA",
+    "geocode": {
+     "SAME": [
+      "031109",
+      "031155",
+      "031153",
+      "031025",
+      "019129",
+      "019155"
+     ],
+     "UGC": [
+      "NEC109",
+      "NEC155",
+      "NEC153",
+      "NEC025",
+      "IAC129",
+      "IAC155"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T15:10:00-05:00",
+    "effective": "2026-06-01T15:10:00-05:00",
+    "onset": "2026-06-01T15:10:00-05:00",
+    "expires": "2026-06-01T22:10:00-05:00",
+    "ends": "2026-06-01T22:10:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Tornado Watch",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Tornado Watch by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* WHAT...A tornado watch is in effect for the next few hours.\n\n* IMPACTS...A few tornadoes, large hail to 2.5 inches and wind gusts to 75 mph are possible.",
+    "instruction": "",
+    "parameters": {
+     "VTEC": [
+      "/O.NEW.KOAX.TO.A.0901.260601T2010Z-260602T0310Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.tor1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.72,
+       40.78
+      ],
+      [
+       -96.35,
+       40.72
+      ],
+      [
+       -96.02,
+       41.02
+      ],
+      [
+       -96.22,
+       41.16
+      ],
+      [
+       -96.72,
+       40.78
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.tor1",
+    "areaDesc": "Lancaster, NE; Cass, NE",
+    "geocode": {
+     "SAME": [
+      "031109",
+      "031025"
+     ],
+     "UGC": [
+      "NEC109",
+      "NEC025"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:28:00-05:00",
+    "effective": "2026-06-01T17:28:00-05:00",
+    "onset": "2026-06-01T17:28:00-05:00",
+    "expires": "2026-06-01T18:18:00-05:00",
+    "ends": "2026-06-01T18:18:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Extreme",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Tornado Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Tornado Warning by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\nA severe thunderstorm capable of producing a tornado was located near Waverly, moving northeast at 30 mph.\n\nHAZARD...Tornado and golf ball size hail.\n\nSOURCE...Radar indicated rotation.",
+    "instruction": "TAKE COVER NOW! Move to a basement or an interior room on the lowest floor of a sturdy building.",
+    "parameters": {
+     "NWSheadline": [
+      "TORNADO WARNING FOR PARTS OF LANCASTER AND CASS COUNTIES"
+     ],
+     "tornadoDetection": [
+      "RADAR INDICATED"
+     ],
+     "maxHailSize": [
+      "1.75"
+     ],
+     "VTEC": [
+      "/O.NEW.KOAX.TO.W.0901.260601T2228Z-260601T2318Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.tor2",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.42,
+       40.9
+      ],
+      [
+       -96.18,
+       40.86
+      ],
+      [
+       -95.86,
+       41.1
+      ],
+      [
+       -96.02,
+       41.22
+      ],
+      [
+       -96.42,
+       40.9
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.tor2",
+    "areaDesc": "Cass, NE; Sarpy, NE",
+    "geocode": {
+     "SAME": [
+      "031025",
+      "031153"
+     ],
+     "UGC": [
+      "NEC025",
+      "NEC153"
+     ]
+    },
+    "affectedZones": [],
+    "references": [
+     {
+      "identifier": "stormify-sample.tor1",
+      "sent": "2026-06-01T17:31:00-05:00"
+     }
+    ],
+    "sent": "2026-06-01T17:46:00-05:00",
+    "effective": "2026-06-01T17:46:00-05:00",
+    "onset": "2026-06-01T17:46:00-05:00",
+    "expires": "2026-06-01T18:18:00-05:00",
+    "ends": "2026-06-01T18:18:00-05:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "severity": "Extreme",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Tornado Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Tornado Warning by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\nA confirmed tornado was located near Louisville, moving northeast at 30 mph.\n\nHAZARD...Damaging tornado and baseball size hail.\n\nSOURCE...Weather spotters confirmed tornado.",
+    "instruction": "TAKE COVER NOW! Move to a basement or an interior room on the lowest floor of a sturdy building.",
+    "parameters": {
+     "NWSheadline": [
+      "A CONFIRMED TORNADO IS NEAR LOUISVILLE"
+     ],
+     "tornadoDetection": [
+      "OBSERVED"
+     ],
+     "tornadoDamageThreat": [
+      "CONSIDERABLE"
+     ],
+     "maxHailSize": [
+      "2.75"
+     ],
+     "VTEC": [
+      "/O.CON.KOAX.TO.W.0901.260601T2246Z-260601T2318Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.svr1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -94.62,
+       41.22
+      ],
+      [
+       -94.15,
+       41.18
+      ],
+      [
+       -93.8,
+       41.62
+      ],
+      [
+       -94.3,
+       41.84
+      ],
+      [
+       -94.62,
+       41.22
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.svr1",
+    "areaDesc": "Adair, IA; Guthrie, IA; Dallas, IA",
+    "geocode": {
+     "SAME": [
+      "019001",
+      "019077",
+      "019049"
+     ],
+     "UGC": [
+      "IAC001",
+      "IAC077",
+      "IAC049"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:51:00-05:00",
+    "effective": "2026-06-01T17:51:00-05:00",
+    "onset": "2026-06-01T17:51:00-05:00",
+    "expires": "2026-06-01T18:36:00-05:00",
+    "ends": "2026-06-01T18:36:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Severe Thunderstorm Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Des Moines IA",
+    "headline": "SAMPLE: Severe Thunderstorm Warning by NWS Des Moines IA",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\nHAZARD...80 mph wind gusts and baseball size hail.\n\nSOURCE...Trained weather spotters.\n\nIMPACT...Expect considerable damage to roofs, windows and vehicles.",
+    "instruction": "Move to an interior room on the lowest floor of a building.",
+    "parameters": {
+     "thunderstormDamageThreat": [
+      "DESTRUCTIVE"
+     ],
+     "maxHailSize": [
+      "2.75"
+     ],
+     "maxWindGust": [
+      "80 MPH"
+     ],
+     "VTEC": [
+      "/O.NEW.KDMX.SV.W.0902.260601T2251Z-260601T2336Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.svr2",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -97.2,
+       39.62
+      ],
+      [
+       -96.72,
+       39.58
+      ],
+      [
+       -96.35,
+       39.92
+      ],
+      [
+       -96.85,
+       40.0
+      ],
+      [
+       -97.2,
+       39.62
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.svr2",
+    "areaDesc": "Marshall, KS; Washington, KS",
+    "geocode": {
+     "SAME": [
+      "020117",
+      "020201"
+     ],
+     "UGC": [
+      "KSC117",
+      "KSC201"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:39:00-05:00",
+    "effective": "2026-06-01T17:39:00-05:00",
+    "onset": "2026-06-01T17:39:00-05:00",
+    "expires": "2026-06-01T18:24:00-05:00",
+    "ends": "2026-06-01T18:24:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Severe Thunderstorm Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Topeka KS",
+    "headline": "SAMPLE: Severe Thunderstorm Warning by NWS Topeka KS",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\nHAZARD...60 mph wind gusts and quarter size hail.\n\nSOURCE...Radar indicated.",
+    "instruction": "",
+    "parameters": {
+     "maxHailSize": [
+      "1.00"
+     ],
+     "maxWindGust": [
+      "60 MPH"
+     ],
+     "VTEC": [
+      "/O.NEW.KTOP.SV.W.0903.260601T2239Z-260601T2324Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.ffw",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.75,
+       41.38
+      ],
+      [
+       -96.25,
+       41.34
+      ],
+      [
+       -96.02,
+       41.58
+      ],
+      [
+       -96.4,
+       41.72
+      ],
+      [
+       -96.8,
+       41.62
+      ],
+      [
+       -96.75,
+       41.38
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.ffw",
+    "areaDesc": "Dodge, NE; Washington, NE",
+    "geocode": {
+     "SAME": [
+      "031053",
+      "031177"
+     ],
+     "UGC": [
+      "NEC053",
+      "NEC177"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:14:00-05:00",
+    "effective": "2026-06-01T17:14:00-05:00",
+    "onset": "2026-06-01T17:14:00-05:00",
+    "expires": "2026-06-01T20:14:00-05:00",
+    "ends": "2026-06-01T20:14:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Flash Flood Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Flash Flood Warning by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* WHAT...Flash flooding caused by thunderstorms.\n\n* WHERE...Parts of Dodge and Washington Counties, including Fremont and Blair.\n\n* IMPACTS...Flooding of creeks, streets and underpasses.",
+    "instruction": "Turn around, don't drown when encountering flooded roads.",
+    "parameters": {
+     "VTEC": [
+      "/O.NEW.KOAX.FF.W.0904.260601T2214Z-260602T0114Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.sps1",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.2,
+       40.38
+      ],
+      [
+       -95.82,
+       40.36
+      ],
+      [
+       -95.78,
+       40.68
+      ],
+      [
+       -96.15,
+       40.72
+      ],
+      [
+       -96.2,
+       40.38
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.sps1",
+    "areaDesc": "Otoe, NE; Nemaha, NE",
+    "geocode": {
+     "SAME": [
+      "031131",
+      "031127"
+     ],
+     "UGC": [
+      "NEZ068",
+      "NEZ091"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:42:00-05:00",
+    "effective": "2026-06-01T17:42:00-05:00",
+    "onset": "2026-06-01T17:42:00-05:00",
+    "expires": "2026-06-01T18:27:00-05:00",
+    "ends": "2026-06-01T18:27:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Special Weather Statement",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Special Weather Statement by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* HAZARD...Wind gusts up to 50 mph and pea size hail.\n\n* SOURCE...Radar indicated.",
+    "instruction": "",
+    "parameters": {
+     "AWIPSidentifier": [
+      "SPSOAX"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.sps2",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -97.34,
+       40.86
+      ],
+      [
+       -96.95,
+       40.84
+      ],
+      [
+       -96.92,
+       41.24
+      ],
+      [
+       -97.32,
+       41.28
+      ],
+      [
+       -97.34,
+       40.86
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.sps2",
+    "areaDesc": "Seward, NE; Butler, NE",
+    "geocode": {
+     "SAME": [
+      "031159",
+      "031023"
+     ],
+     "UGC": [
+      "NEZ065",
+      "NEZ050"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:54:00-05:00",
+    "effective": "2026-06-01T17:54:00-05:00",
+    "onset": "2026-06-01T17:54:00-05:00",
+    "expires": "2026-06-01T18:39:00-05:00",
+    "ends": "2026-06-01T18:39:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Special Weather Statement",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Special Weather Statement by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* HAZARD...Wind gusts up to 55 mph and half dollar size hail.\n\n* SOURCE...Radar indicated.",
+    "instruction": "",
+    "parameters": {
+     "AWIPSidentifier": [
+      "SPSOAX"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.fl",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -91.15,
+       41.32
+      ],
+      [
+       -90.45,
+       41.42
+      ],
+      [
+       -90.4,
+       41.58
+      ],
+      [
+       -91.1,
+       41.5
+      ],
+      [
+       -91.15,
+       41.32
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.fl",
+    "areaDesc": "Rock Island, IL; Muscatine, IA",
+    "geocode": {
+     "SAME": [
+      "017161",
+      "019139"
+     ],
+     "UGC": [
+      "ILC161",
+      "IAC139"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T13:00:00-05:00",
+    "effective": "2026-06-01T13:00:00-05:00",
+    "onset": "2026-06-01T13:00:00-05:00",
+    "expires": "2026-06-03T13:00:00-05:00",
+    "ends": "2026-06-03T13:00:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Flood Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Quad Cities IA IL",
+    "headline": "SAMPLE: Flood Warning by NWS Quad Cities IA IL",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* WHAT...Minor flooding is occurring.\n\n* WHERE...Mississippi River at Rock Island.\n\n* WHEN...For the next two days.",
+    "instruction": "",
+    "parameters": {
+     "VTEC": [
+      "/O.NEW.KDVN.FL.W.0905.260601T1800Z-260603T1800Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.heat",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -97.0,
+       38.75
+      ],
+      [
+       -95.5,
+       38.75
+      ],
+      [
+       -95.5,
+       39.45
+      ],
+      [
+       -97.0,
+       39.45
+      ],
+      [
+       -97.0,
+       38.75
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.heat",
+    "areaDesc": "Riley, KS; Geary, KS; Shawnee, KS",
+    "geocode": {
+     "SAME": [
+      "020161",
+      "020061",
+      "020177"
+     ],
+     "UGC": [
+      "KSZ022",
+      "KSZ035",
+      "KSZ039"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T11:20:00-05:00",
+    "effective": "2026-06-01T11:20:00-05:00",
+    "onset": "2026-06-01T11:20:00-05:00",
+    "expires": "2026-06-02T01:20:00-05:00",
+    "ends": "2026-06-02T01:20:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Heat Advisory",
+    "sender": "sample@example.com",
+    "senderName": "NWS Topeka KS",
+    "headline": "SAMPLE: Heat Advisory by NWS Topeka KS",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* WHAT...Heat index values up to 108.\n\n* IMPACTS...Hot temperatures and high humidity may cause heat illness.",
+    "instruction": "Drink plenty of fluids and stay out of the sun.",
+    "parameters": {
+     "VTEC": [
+      "/O.NEW.KTOP.HT.Y.0906.260601T1620Z-260602T0620Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.wind",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -98.3,
+       41.95
+      ],
+      [
+       -97.02,
+       41.95
+      ],
+      [
+       -97.02,
+       42.8
+      ],
+      [
+       -98.3,
+       42.8
+      ],
+      [
+       -98.3,
+       41.95
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.wind",
+    "areaDesc": "Knox, NE; Cedar, NE; Antelope, NE",
+    "geocode": {
+     "SAME": [
+      "031107",
+      "031027",
+      "031003"
+     ],
+     "UGC": [
+      "NEZ011",
+      "NEZ012",
+      "NEZ016"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T13:50:00-05:00",
+    "effective": "2026-06-01T13:50:00-05:00",
+    "onset": "2026-06-01T13:50:00-05:00",
+    "expires": "2026-06-01T23:50:00-05:00",
+    "ends": "2026-06-01T23:50:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Wind Advisory",
+    "sender": "sample@example.com",
+    "senderName": "NWS Omaha/Valley NE",
+    "headline": "SAMPLE: Wind Advisory by NWS Omaha/Valley NE",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* WHAT...South winds 25 to 35 mph with gusts up to 50 mph.\n\n* IMPACTS...Unsecured objects will be blown around.",
+    "instruction": "",
+    "parameters": {
+     "VTEC": [
+      "/O.NEW.KOAX.WI.Y.0907.260601T1850Z-260602T0450Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.emerg",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -98.02,
+       36.28
+      ],
+      [
+       -97.55,
+       36.22
+      ],
+      [
+       -97.2,
+       36.5
+      ],
+      [
+       -97.62,
+       36.62
+      ],
+      [
+       -98.02,
+       36.28
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.emerg",
+    "areaDesc": "Garfield, OK; Noble, OK",
+    "geocode": {
+     "SAME": [
+      "040047",
+      "040103"
+     ],
+     "UGC": [
+      "OKC047",
+      "OKC103"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T17:56:00-05:00",
+    "effective": "2026-06-01T17:56:00-05:00",
+    "onset": "2026-06-01T17:56:00-05:00",
+    "expires": "2026-06-01T18:36:00-05:00",
+    "ends": "2026-06-01T18:36:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Extreme",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Tornado Warning",
+    "sender": "sample@example.com",
+    "senderName": "NWS Norman OK",
+    "headline": "SAMPLE: Tornado Warning by NWS Norman OK",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n...TORNADO EMERGENCY FOR THE SAMPLE CITY AREA...\n\nThis is a PARTICULARLY DANGEROUS SITUATION. TAKE COVER NOW!\n\nSOURCE...Weather spotters confirmed large tornado.",
+    "instruction": "TAKE COVER NOW!",
+    "parameters": {
+     "tornadoDetection": [
+      "OBSERVED"
+     ],
+     "tornadoDamageThreat": [
+      "CATASTROPHIC"
+     ],
+     "VTEC": [
+      "/O.NEW.KOUN.TO.W.0908.260601T2256Z-260601T2336Z/"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stormify-sample.marine",
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -122.2,
+       34.6
+      ],
+      [
+       -121.1,
+       34.6
+      ],
+      [
+       -121.1,
+       35.6
+      ],
+      [
+       -122.2,
+       35.6
+      ],
+      [
+       -122.2,
+       34.6
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "stormify-sample.marine",
+    "areaDesc": "Waters off the sample coast",
+    "geocode": {
+     "SAME": [
+      "057645"
+     ],
+     "UGC": [
+      "PZZ645"
+     ]
+    },
+    "affectedZones": [],
+    "references": [],
+    "sent": "2026-06-01T14:40:00-05:00",
+    "effective": "2026-06-01T14:40:00-05:00",
+    "onset": "2026-06-01T14:40:00-05:00",
+    "expires": "2026-06-02T02:40:00-05:00",
+    "ends": "2026-06-02T02:40:00-05:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "severity": "Minor",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Small Craft Advisory",
+    "sender": "sample@example.com",
+    "senderName": "NWS Los Angeles CA",
+    "headline": "SAMPLE: Small Craft Advisory by NWS Los Angeles CA",
+    "description": "SAMPLE DATA FROM THE STORMIFY DEMO. NOT A REAL ALERT.\n\n* WHAT...Northwest winds 20 to 25 kt with gusts to 30 kt and seas 7 to 10 ft.",
+    "instruction": "",
+    "parameters": {
+     "VTEC": [
+      "/O.NEW.KLOX.SC.Y.0909.260601T1940Z-260602T0740Z/"
+     ]
+    }
+   }
+  }
+ ]
+}
